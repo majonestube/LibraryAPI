@@ -26,7 +26,7 @@ public class LibraryDbContext : DbContext
         builder.Entity<Author>().HasData(
             new Author { AuthorId = 1, FirstName = "Roald", LastName = "Dahl" },
             new Author { AuthorId = 2, FirstName = "Agatha", LastName = "Christie" },
-            new Author { AuthorId = 4, FirstName = "Mindy", LastName = "Kaling" }
+            new Author { AuthorId = 3, FirstName = "Mindy", LastName = "Kaling" }
         );
         
         // SEEDING CATEGORIES

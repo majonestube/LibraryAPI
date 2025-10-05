@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Library.Migrations
 {
     [DbContext(typeof(LibraryDbContext))]
-    [Migration("20251005150951_Init")]
-    partial class Init
+    [Migration("20251005191757_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -52,7 +52,7 @@ namespace Library.Migrations
                         },
                         new
                         {
-                            AuthorId = 4,
+                            AuthorId = 3,
                             FirstName = "Mindy",
                             LastName = "Kaling"
                         });

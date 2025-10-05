@@ -156,4 +156,6 @@ C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\
 C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\bin\Debug\net9.0\Library.staticwebassets.runtime.json
 C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\obj\Debug\net9.0\Library.sourcelink.json
-C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\obj\Debug\net9.0\compressed\lgrhoht7dq-54pv3staiz.gz
+C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\obj\Debug\net9.0\compressed\lgrhoht7dq-ohc2kamh6p.gz
+C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\obj\Debug\net9.0\compressed\0t4jq534re-re7alo8eyu.gz
+C:\Users\marti\OneDrive\Datateknikk\H25\Webapplikasjoner\oblig-oppgaver\Library\obj\Debug\net9.0\compressed\qecwugf2mz-qne06ri17p.gz

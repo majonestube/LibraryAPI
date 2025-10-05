@@ -7,7 +7,7 @@
 namespace Library.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -75,7 +75,7 @@ namespace Library.Migrations
                 {
                     { 1, "Roald", "Dahl" },
                     { 2, "Agatha", "Christie" },
-                    { 4, "Mindy", "Kaling" }
+                    { 3, "Mindy", "Kaling" }
                 });
 
             migrationBuilder.InsertData(

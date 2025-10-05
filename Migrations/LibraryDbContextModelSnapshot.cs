@@ -49,7 +49,7 @@ namespace Library.Migrations
                         },
                         new
                         {
-                            AuthorId = 4,
+                            AuthorId = 3,
                             FirstName = "Mindy",
                             LastName = "Kaling"
                         });
