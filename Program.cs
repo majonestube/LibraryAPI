@@ -36,6 +36,9 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+app.UseDefaultFiles(); // Serves index.html automatically
+app.UseStaticFiles();
+
 app.MapControllers();
 
 app.Run();
