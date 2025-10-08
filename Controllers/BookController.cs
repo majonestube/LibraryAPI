@@ -6,17 +6,26 @@ namespace Library.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class BookController : ControllerBase
+public class BookController(IBookService bookService) : ControllerBase
 {
-    private readonly IBookService _bookService;
-
-    public BookController(IBookService bookService)
-    {
-        _bookService = bookService;
-    }
+    private readonly IBookService _bookService = bookService;
 
     [HttpGet]
-    public IActionResult GetBooks() => Ok(_bookService.GetAllBooks());
+    public async Task<IActionResult> GetBooks()
+    {
+        try
+        {
+            var books = await _bookService.GetAllBooks();
+
+            if (!books.Any())
+                return NoContent();
+            return Ok(books);
+        }
+        catch
+        {
+            return NotFound();
+        }
+    }
 
     [HttpGet("byauthor/{authorId}")]
     public IActionResult GetBooksByAuthor(int authorId)

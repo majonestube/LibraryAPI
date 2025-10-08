@@ -13,12 +13,12 @@ public class BookService : IBookService
         _db = db;
     }
 
-    public List<Book> GetAllBooks()
+    public async Task<List<Book>> GetAllBooks()
     {
-        return _db.Books
+        return await _db.Books
             .Include(b => b.Author)
             .Include(b => b.Category)
-            .ToList();
+            .ToListAsync();
     }
 
     public List<Book> GetBooksByAuthor(int authorId)
