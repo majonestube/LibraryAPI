@@ -5,10 +5,10 @@ namespace Library.Services;
 
 public interface IBookService
 {
-    Task<List<Book>> GetAllBooks();
-    List<Book> GetBooksByAuthor(int authorId);
-    List<Book> GetBooksByCategory(int categoryId);
-    Book? GetBookById(int id);
-    Book AddBook(Book book);
-    bool DeleteBook(int id);
+    Task<List<BookOutputDto>> GetAllBooks();
+    Task<List<BookOutputDto>> GetBooksByAuthor(int authorId);
+    Task<List<BookOutputDto>> GetBooksByCategory(int categoryId);
+    Task<BookOutputDto?> GetBookById(int id);
+    Task Save(BookInputDto book);
+    Task<bool> DeleteBook(int id);
 }

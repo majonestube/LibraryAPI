@@ -27,8 +27,8 @@ $(document).ready(function() {
         html += `
           <div class="book-card">
             <h3>${b.title}</h3>
-            <p><strong>Author:</strong> ${b.author?.firstName ?? "Unknown"} ${b.author?.lastName}</p>
-            <p><strong>Category:</strong> ${b.category?.categoryName ?? "Uncategorized"}</p>
+            <p><strong>Author:</strong> ${b.authorName ?? "Unknown"}</p>
+            <p><strong>Category:</strong> ${b.categoryName ?? "Uncategorized"}</p>
           </div>`
       });
 

@@ -20,7 +20,17 @@ public class LibraryDbContext : DbContext
 
         builder.Entity<Author>().ToTable("Authors");
         builder.Entity<Category>().ToTable("Categories");
-        builder.Entity<Book>().ToTable("Books");
+        builder.Entity<Book>().ToTable("Books")
+            .HasOne(b => b.Author)
+            .WithMany(a => a.Books)
+            .HasForeignKey(b => b.AuthorId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Book>()
+            .HasOne(b => b.Category)
+            .WithMany(a => a.Books)
+            .HasForeignKey(b => b.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         // SEEDING AUTHORS
         builder.Entity<Author>().HasData(

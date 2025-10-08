@@ -1,6 +1,7 @@
 using Library.Services;
 using Library.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
+using SQLitePCL;
 
 namespace Library.Controllers;
 
@@ -17,7 +18,7 @@ public class BookController(IBookService bookService) : ControllerBase
         {
             var books = await _bookService.GetAllBooks();
 
-            if (!books.Any())
+            if (books.Count == 0)
                 return NoContent();
             return Ok(books);
         }
@@ -28,17 +29,17 @@ public class BookController(IBookService bookService) : ControllerBase
     }
 
     [HttpGet("byauthor/{authorId}")]
-    public IActionResult GetBooksByAuthor(int authorId)
+    public async Task<IActionResult> GetBooksByAuthor(int authorId)
     {
-        var books = _bookService.GetBooksByAuthor(authorId);
-        return books.Any() ? Ok(books) : NotFound();
+        var books = await _bookService.GetBooksByAuthor(authorId);
+        return books.Count != 0 ? Ok(books) : NotFound();
     }
 
     [HttpGet("bycategory/{categoryId}")]
-    public IActionResult GetBooksByCategory(int categoryId)
+    public async Task<IActionResult> GetBooksByCategory(int categoryId)
     {
-        var books = _bookService.GetBooksByCategory(categoryId);
-        return books.Any() ? Ok(books) : NotFound();
+        var books = await _bookService.GetBooksByCategory(categoryId);
+        return books.Count != 0 ? Ok(books) : NotFound();
     }
 
     [HttpGet("{id}")]
@@ -49,11 +50,31 @@ public class BookController(IBookService bookService) : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult AddBook([FromBody] Book book) => Ok(_bookService.AddBook(book));
+    public async Task<IActionResult> AddBook([FromBody] BookInputDto bookDto)
+    {
+        await _bookService.Save(bookDto);
+        return Ok("Book created");
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> UpdateBook(int id, BookInputDto book)
+    {
+        if (id != book.BookId)
+        {
+            return BadRequest("Ids do not match");
+        }
+
+        await _bookService.Save(book);
+    
+        return Ok("Book updated");
+    }
 
     [HttpDelete("{id}")]
-    public IActionResult DeleteBook(int id)
+    public async Task<IActionResult> DeleteBook(int id)
     {
-        return _bookService.DeleteBook(id) ? NoContent() : NotFound();
+        var success = await _bookService.DeleteBook(id);
+        return success ? NoContent() : NotFound();
     }
+
+    
 }
