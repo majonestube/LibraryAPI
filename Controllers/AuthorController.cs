@@ -24,4 +24,31 @@ public class AuthorController(IAuthorService authorService) : ControllerBase
       return NotFound();
     }
   }
+
+  [HttpPost]
+  public async Task<IActionResult> AddAuthor([FromBody] AuthorDto authorDto)
+  {
+    await _authorService.Save(authorDto);
+    return Ok("Author created");
+  }
+
+  [HttpPut("{id:int}")]
+  public async Task<IActionResult> UpdateAuthor(int id, AuthorDto authorDto)
+  {
+    if (id != authorDto.AuthorId)
+    {
+      return BadRequest("Ids do not match");
+    }
+
+    await _authorService.Save(authorDto);
+
+    return Ok("Author updated");
+  }
+
+  [HttpDelete("{id:int}")]
+  public async Task<IActionResult> DeleteAuthor(int id)
+  {
+    var success = await _authorService.DeleteAuthor(id);
+    return success ? NoContent() : NotFound();
+  }
 }

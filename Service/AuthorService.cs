@@ -14,6 +14,7 @@ public class AuthorService(LibraryDbContext db) : IAuthorService
     var authors = await _db.Authors
       .Select(a => new AuthorDto
       {
+        AuthorId = a.AuthorId,
         FirstName = a.FirstName,
         LastName = a.LastName
       })

@@ -69,7 +69,7 @@ public class BookController(IBookService bookService) : ControllerBase
         return Ok("Book updated");
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteBook(int id)
     {
         var success = await _bookService.DeleteBook(id);

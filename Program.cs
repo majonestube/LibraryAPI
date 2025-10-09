@@ -21,6 +21,7 @@ builder.Services.AddDbContext<LibraryDbContext>(options =>
 
 // service
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<IAuthorService, AuthorService>();
 
 
 var app = builder.Build();

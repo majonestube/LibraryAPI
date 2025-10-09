@@ -1,6 +1,6 @@
 public class AuthorDto
 {
-  public int AuthorId;
-  public string FirstName;
-  public string LastName;
+  public int AuthorId { get; set; }
+  public string FirstName { get; set; }
+  public string LastName { get; set; }
 }
